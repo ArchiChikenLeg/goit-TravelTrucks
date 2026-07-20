@@ -7,6 +7,7 @@ import {
 import FilterPanel from '../components/FilterPanel';
 import Loader from '../components/Loader';
 import CamperCard from '../components/CamperCard';
+import EmptyState from '../components/EmptyState';
 
 export default function CatalogPage() {
   const dispatch = useDispatch();
@@ -14,7 +15,7 @@ export default function CatalogPage() {
 
   useEffect(() => {
     dispatch(fetchCampers({ page: 1, filters }));
-  }, [dispatch, filters]);
+  }, [dispatch]);
 
   const handleLoadMore = () => {
     if (!loading && hasMore) {
@@ -24,42 +25,42 @@ export default function CatalogPage() {
 
   const handleReset = () => {
     dispatch(resetFilters());
+    dispatch(fetchCampers({ page: 1, filters: { location: '', form: '', engine: '', transmission: '', features: [] } }));
+  };
+
+  const handleSearch = () => {
+    dispatch(fetchCampers({ page: 1, filters }));
   };
 
   return (
     <main className="page shell catalog-page">
-      <section className="catalog-header">
-        <div>
-          <h1>Каталог кемперів</h1>
-          <p>Фільтруйте за локацією, типом кузова та зручностями, щоб знайти ідеальний кемпер.</p>
-        </div>
-      </section>
-
       <div className="catalog-grid">
         <aside className="catalog-sidebar">
-          <FilterPanel filters={filters} />
-          <button className="button button-secondary reset-button" type="button" onClick={handleReset}>
-            Скинути фільтри
-          </button>
+          <FilterPanel filters={filters} onSearch={handleSearch} onClear={handleReset} />
         </aside>
         <section className="catalog-results">
           {loading && page === 1 ? (
-            <Loader />
+            <Loader overlay={true} />
           ) : error ? (
             <div className="message error">Помилка: {error}</div>
+          ) : items.length === 0 ? (
+            <EmptyState
+              title="No campers found"
+              description="We couldn't find any campers that match your filters. Try adjusting your search or clearing some filters."
+              onClear={handleReset}
+              onViewAll={handleSearch}
+            />
           ) : (
             <>
-              <div className="cards-grid">
-                {items.length > 0 ? (
-                  items.map((camper) => <CamperCard key={camper.id} camper={camper} />)
-                ) : (
-                  <div className="message">Кемпери не знайдені. Спробуйте інші критерії.</div>
-                )}
+              <div className="cards-list">
+                {items.map((camper) => (
+                  <CamperCard key={camper.id} camper={camper} />
+                ))}
               </div>
               {loading && page > 1 && <Loader />}
               {hasMore && items.length > 0 && (
-                <button className="button button-primary load-more" type="button" onClick={handleLoadMore}>
-                  Load More
+                <button className="button button-secondary load-more" type="button" onClick={handleLoadMore}>
+                  Load more
                 </button>
               )}
             </>

@@ -19,8 +19,8 @@ html, body, #root {
 
 body {
   margin: 0;
-  background: #f3f4f6;
-  color: #111827;
+  background: #eef1ee;
+  color: #1f2937;
 }
 
 img {
@@ -44,47 +44,88 @@ button {
 }
 
 .page {
-  padding: 32px;
+  padding: 0;
+}
+
+.page-layout {
+  min-height: 100vh;
+  background: #f5f7f4;
 }
 
 .shell {
   max-width: 1240px;
   margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.site-brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #567068;
 }
 
 .eyebrow {
   display: inline-block;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #2563eb;
+  color: #567068;
   font-size: 0.85rem;
   margin-bottom: 16px;
 }
 
 .hero {
+  min-height: 80vh;
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 32px;
   align-items: center;
-  padding: 64px 0;
+  padding: 64px 0 120px;
+  background-image: linear-gradient(180deg, rgba(15,23,42,0.18), rgba(15,23,42,0.08)), url('https://images.unsplash.com/photo-1521188437186-61e1f8abce0a?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  border-radius: 32px;
+  color: #ffffff;
 }
 
-.hero-copy h1 {
-  margin: 0 0 24px;
-  font-size: clamp(2.5rem, 4vw, 4rem);
+.hero-text {
+  max-width: 660px;
+}
+
+.hero-text h1 {
+  margin: 0 0 20px;
+  font-size: clamp(3rem, 4vw, 4.5rem);
   line-height: 1.05;
 }
 
-.hero-copy p {
-  max-width: 540px;
+.hero-text p {
   margin: 0 0 32px;
-  color: #4b5563;
+  max-width: 520px;
+  color: rgba(255,255,255,0.85);
 }
 
 .button {
   border: none;
   border-radius: 999px;
-  padding: 14px 28px;
+  padding: 16px 32px;
   font-weight: 600;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
@@ -94,29 +135,315 @@ button {
 }
 
 .button-primary {
-  background: #2563eb;
-  color: #fff;
+  background: #7d9886;
+  color: #ffffff;
 }
 
 .button-secondary,
 .button-outline {
-  background: #fff;
-  color: #111827;
-  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #d1d5d0;
 }
 
-.hero-visual {
-  background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
+.hero-button {
+  background: rgba(125,152,134,0.95);
+}
+
+.catalog-page {
+  padding: 40px 0 80px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+}
+
+.filter-panel {
+  background: rgba(255,255,255,0.9);
   border-radius: 32px;
-  color: #fff;
-  padding: 48px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(15,23,42,0.08);
 }
 
-.hero-card {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 24px;
+.location-block {
+  margin-bottom: 24px;
+}
+
+.location-block label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.location-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8faf7;
+  border-radius: 18px;
+  padding: 14px 18px;
+  border: 1px solid #e2e8f0;
+}
+
+.location-input input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+}
+
+.filter-group {
+  margin-bottom: 24px;
+}
+
+.filter-group p {
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.radio-group,
+.checkbox-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.radio-label,
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #334155;
+}
+
+.radio-label input,
+.checkbox-label input {
+  accent-color: #7d9886;
+}
+
+.search-button,
+.clear-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.clear-button {
+  background: #ffffff;
+}
+
+.catalog-results {
+  position: relative;
+}
+
+.cards-list {
+  display: grid;
+  gap: 24px;
+}
+
+.camper-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  background: #ffffff;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(15,23,42,0.08);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
   padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: #f5f7f4;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.card-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.card-description {
+  margin: 0;
+  color: #475569;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card-tags span {
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: #f8faf7;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.card-button {
+  margin-top: auto;
+  width: fit-content;
+  padding: 14px 28px;
+}
+
+.load-more {
+  display: block;
+  margin: 30px auto 0;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+}
+
+.empty-state-card {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 48px;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(15,23,42,0.08);
+}
+
+.empty-state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 18px;
+}
+
+.empty-state-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.camper-page {
+  padding: 40px 0 80px;
+}
+
+.camper-top-card {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.camper-gallery-card {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 24px;
+  box-shadow: 0 24px 80px rgba(15,23,42,0.08);
+}
+
+.camper-details-panel {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 32px;
+  box-shadow: 0 24px 80px rgba(15,23,42,0.08);
+}
+
+.camper-details-panel h1 {
+  margin: 12px 0 14px;
+}
+
+.card-meta-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.camper-description {
+  color: #475569;
+  margin: 0 0 28px;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.feature-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #f5f7f4;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.details-table {
+  display: grid;
+  gap: 14px;
+}
+
+.details-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: #f8faf7;
+  color: #334155;
+}
+
+.camper-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+}
+
+.review-list,
+.booking-form-card {
+  border-radius: 32px;
 }
 
 .catalog-header h1,
@@ -252,12 +579,20 @@ button {
   gap: 12px;
 }
 
+.loader.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.88);
+  z-index: 5;
+  border-radius: 32px;
+}
+
 .spinner {
   width: 48px;
   height: 48px;
   border-radius: 50%;
   border: 6px solid #e5e7eb;
-  border-top-color: #2563eb;
+  border-top-color: #7d9886;
   animation: spin 0.8s linear infinite;
 }
 
@@ -443,36 +778,70 @@ button {
 }
 
 @media (max-width: 980px) {
-  .hero,
   .catalog-grid,
-  .camper-header,
-  .camper-info-grid {
+  .camper-top-card,
+  .camper-bottom-grid {
     grid-template-columns: 1fr;
   }
 
-  .gallery-main img {
-    height: 320px;
+  .hero {
+    min-height: 60vh;
+    border-radius: 24px;
   }
 
-  .gallery-thumbs {
-    grid-template-columns: repeat(2, 1fr);
+  .hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .cards-list,
+  .catalog-results {
+    gap: 20px;
+  }
+
+  .camper-card {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .page {
-    padding: 20px;
+  .shell {
+    padding: 0 16px 32px;
   }
 
-  .hero-copy h1 {
-    font-size: 2rem;
+  .hero {
+    min-height: 50vh;
+    padding: 32px 20px;
   }
 
-  .cards-grid {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .site-nav {
+    gap: 16px;
+  }
+
+  .catalog-grid {
     grid-template-columns: 1fr;
   }
 
-  .filter-chip {
+  .camper-card {
+    grid-template-columns: 1fr;
+  }
+
+  .camper-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel {
+    padding: 20px;
+  }
+
+  .button,
+  .search-button,
+  .clear-button {
     width: 100%;
   }
 }

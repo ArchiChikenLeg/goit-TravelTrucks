@@ -11,6 +11,8 @@ const initialState = {
   filters: {
     location: '',
     form: '',
+    engine: '',
+    transmission: '',
     features: [],
   },
   selectedCamper: null,
@@ -33,6 +35,14 @@ export const fetchCampers = createAsyncThunk(
 
       if (filters.form) {
         params.form = filters.form;
+      }
+
+      if (filters.engine) {
+        params.engine = filters.engine;
+      }
+
+      if (filters.transmission) {
+        params.transmission = filters.transmission;
       }
 
       filters.features.forEach((feature) => {
@@ -75,6 +85,18 @@ const campersSlice = createSlice({
       state.hasMore = true;
       state.items = [];
     },
+    setEngineFilter(state, action) {
+      state.filters.engine = action.payload;
+      state.page = 1;
+      state.hasMore = true;
+      state.items = [];
+    },
+    setTransmissionFilter(state, action) {
+      state.filters.transmission = action.payload;
+      state.page = 1;
+      state.hasMore = true;
+      state.items = [];
+    },
     toggleFeatureFilter(state, action) {
       const feature = action.payload;
       const features = state.filters.features;
@@ -88,7 +110,7 @@ const campersSlice = createSlice({
       state.items = [];
     },
     resetFilters(state) {
-      state.filters = { location: '', form: '', features: [] };
+      state.filters = { location: '', form: '', engine: '', transmission: '', features: [] };
       state.page = 1;
       state.hasMore = true;
       state.items = [];
@@ -139,6 +161,8 @@ const campersSlice = createSlice({
 export const {
   setLocationFilter,
   setFormFilter,
+  setEngineFilter,
+  setTransmissionFilter,
   toggleFeatureFilter,
   resetFilters,
   clearSelectedCamper,
